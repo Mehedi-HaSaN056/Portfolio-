@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মহাকাশ রহস্য: ব্ল্যাক হোল, পূর্ণাঙ্গ সৌরজগৎ ও সময় ভ্রমণ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #05070a;
+            color: #e2e8f0;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .space-bg {
+            background: radial-gradient(circle at center, #111827 0%, #05070a 100%);
+            position: relative;
+        }
+
+        /* পূর্ণাঙ্গ সৌরজগৎ অ্যানিমেশন */
+        .solar-system-container {
+            position: relative;
+            width: 100%;
+            height: 700px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            border-radius: 40px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 50px;
+        }
+
+        .sun {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffcc33, #f97316);
+            border-radius: 50%;
+            box-shadow: 0 0 60px #f97316;
+            z-index: 100;
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* গ্রহগুলোর কক্ষপথ ও গতি */
+        .mercury-orbit { width: 100px; height: 100px; animation: orbit-rotate 5s linear infinite; }
+        .mercury { width: 8px; height: 8px; background: #94a3b8; }
+
+        .venus-orbit { width: 140px; height: 140px; animation: orbit-rotate 8s linear infinite; }
+        .venus { width: 12px; height: 12px; background: #eab308; }
+
+        .earth-orbit { width: 200px; height: 200px; animation: orbit-rotate 12s linear infinite; }
+        .earth { width: 14px; height: 14px; background: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
+
+        .mars-orbit { width: 260px; height: 260px; animation: orbit-rotate 18s linear infinite; }
+        .mars { width: 11px; height: 11px; background: #ef4444; }
+
+        .jupiter-orbit { width: 360px; height: 360px; animation: orbit-rotate 30s linear infinite; }
+        .jupiter { width: 28px; height: 28px; background: #d97706; }
+
+        .saturn-orbit { width: 460px; height: 460px; animation: orbit-rotate 45s linear infinite; }
+        .saturn { width: 24px; height: 24px; background: #fde047; }
+        .saturn::after { content: ""; position: absolute; width: 40px; height: 6px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+        .uranus-orbit { width: 540px; height: 540px; animation: orbit-rotate 65s linear infinite; }
+        .uranus { width: 18px; height: 18px; background: #7dd3fc; }
+
+        .neptune-orbit { width: 620px; height: 620px; animation: orbit-rotate 90s linear infinite; }
+        .neptune { width: 17px; height: 17px; background: #312e81; }
+
+        @keyframes orbit-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .theory-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #fb923c, #f43f5e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* স্পেসিফিক গ্রহ কার্ডের ডিজাইন */
+        .planet-label {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body class="space-bg">
+
+    <header class="py-16 text-center">
+        <h1 class="text-5xl md:text-7xl font-bold gradient-text mb-6">সৌরজগত ও মহাকাশ</h1>
+        <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto px-6">
+            সূর্যকে কেন্দ্র করে আবর্তিত গ্রহদের বিস্তারিত পরিচিতি।
+        </p>
+    </header>
+
+    <main class="container mx-auto px-6 pb-24">
+        
+        <!-- পূর্ণাঙ্গ সৌরজগৎ সেকশন -->
+        <section class="mb-24">
+            <h2 class="text-3xl font-bold text-center mb-8 text-orange-400">লাইভ সোলার সিস্টেম</h2>
+            <div class="solar-system-container">
+                <div class="sun"></div>
+                
+                <div class="orbit mercury-orbit"><div class="planet mercury"></div></div>
+                <div class="orbit venus-orbit"><div class="planet venus"></div></div>
+                <div class="orbit earth-orbit"><div class="planet earth"></div></div>
+                <div class="orbit mars-orbit"><div class="planet mars"></div></div>
+                <div class="orbit jupiter-orbit"><div class="planet jupiter"></div></div>
+                <div class="orbit saturn-orbit"><div class="planet saturn"></div></div>
+                <div class="orbit uranus-orbit"><div class="planet uranus"></div></div>
+                <div class="orbit neptune-orbit"><div class="planet neptune"></div></div>
+            </div>
+
+            <!-- গ্রহগুলোর বিস্তারিত কালার কার্ড -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- বুধ -->
+                <div class="theory-card p-5 rounded-2xl border-t-4 border-[#94a3b8]">
+                    <span class="planet-label bg-[#94a3b8] text-black">Mercury</span>
+                    <h5 class="text-xl font-bold text-slate-300">বুধ</h5>
+                    <p class="text-xs text-gray-400 mt-2">ধূসর রঙের এই গ্রহটি সূর্যের সবচেয়ে কাছে। এখানে কোনো বায়ুমণ্ডল নেই।</p>
+                </div>
+
+                <!-- শুক্র -->
+                <div class="theory-card p-5 rounded-2xl border-t-4 border-[#eab308]">
+                    <span class="planet-label bg-[#eab308] text-black">Venus</span>
+                    <h5 class="text-xl font-bold text-yellow-500">শুক্র</h5>
+                    <p class="text-xs text-gray-400 mt-2">উজ্জ্বল হলুদ/সোনালী আভার এই গ্রহটি সৌরজগতের উষ্ণতম গ্রহ।</p>
+                </div>
+
+                <!-- পৃথিবী -->
+                <div class="theory-card p-5 rounded-2xl border-t-4 border-[#3b82f6]">
+                    <span class="planet-label bg-[#3b82f6] text-white">Earth</span>
+                    <h5 class="text-xl font-bold text-blue-400">পৃথিবী</h5>
+                    <p class="text-xs text-gray-400 mt-2">নীল গ্রহ। জল এবং প্রাণের অস্তিত্ব থাকা একমাত্র পরিচিত গ্রহ।</p>
+                </div>
+
+                <!-- মঙ্গল -->
+                <div class="theory-card p-5 rounded-2xl border-t-4 border-[#ef4444]">
+                    <span class="planet-label bg-[#ef4444] text-white">Mars</span>
+                    <h5 class="text-xl font-bold text-red-500">মঙ্গল</h5>
+                    <p class="text-xs text-gray-400 mt-2">লাল গ্রহ। আয়রন অক্সাইডের কারণে এর মাটি ও আকাশ লালচে দেখায়।</p>
+                </div>
+
+                <!-- বৃহস্পতি -->
+                <div class="theory-card p-5 rounded-2xl border-t-4 border-[#d97706]">
+                    <span class="planet-label bg-[#d97706] text-white">Jupiter</span>
+                    <h5 class="text-xl font-bold text-orange-500">বৃহস্পতি</h5>
+                    <p class="text-xs text-gray-400 mt-2">বাদামী ও কমলা ডোরাকাটা এই গ্রহটি সৌরজগতের বৃহত্তম গ্যাস দানব।</p>
+                </div>
+
+                <!-- শনি -->
+                <div class="theory-card p-5 rounded-2xl border-t-4 border-[#fde047]">
+                    <span class="planet-label bg-[#fde047] text-black">Saturn</span>
+                    <h5 class="text-xl font-bold text-yellow-200">শনি</h5>
+                    <p class="text-xs text-gray-400 mt-2">হলুদাভ আভার এই গ্রহটি তার বিশাল বরফ ও ধূলিকণার বলয়ের জন্য বিখ্যাত।</p>
+                </div>
+
+                <!-- ইউরেনাস -->
+                <div class="theory-card p-5 rounded-2xl border-t-4 border-[#7dd3fc]">
+                    <span class="planet-label bg-[#7dd3fc] text-black">Uranus</span>
+                    <h5 class="text-xl font-bold text-sky-300">ইউরেনাস</h5>
+                    <p class="text-xs text-gray-400 mt-2">হালকা নীল বা সায়ান রঙের এই গ্রহটি একটি বরফ দানব (Ice Giant)।</p>
+                </div>
+
+                <!-- নেপচুন -->
+                <div class="theory-card p-5 rounded-2xl border-t-4 border-[#312e81]">
+                    <span class="planet-label bg-[#312e81] text-white">Neptune</span>
+                    <h5 class="text-xl font-bold text-indigo-400">নেপচুন</h5>
+                    <p class="text-xs text-gray-400 mt-2">গাঢ় নীল রঙের এই গ্রহটি সূর্য থেকে সবথেকে দূরে অবস্থিত এবং খুব শীতল।</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- মিল্কিওয়ে গ্যালাক্সি সেকশন -->
+        <section class="mb-24 bg-indigo-900/10 p-8 rounded-3xl border border-indigo-500/20">
+            <h2 class="text-3xl font-bold mb-6 text-indigo-400 text-center">মিল্কিওয়ে গ্যালাক্সি</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        আমাদের এই বিশাল সৌরজগত মিল্কিওয়ে গ্যালাক্সির একটি অতি ক্ষুদ্র অংশ। এখানে কয়েক বিলিয়ন নক্ষত্র মণ্ডলী রয়েছে।
+                    </p>
+                    <div class="space-y-3">
+                        <div class="bg-white/5 p-4 rounded-lg">
+                            <span class="text-indigo-400 font-bold block">নক্ষত্র: সূর্য</span>
+                            <span class="text-gray-400">এটি আমাদের ছায়াপথের ওরিয়ন বাহুতে অবস্থিত।</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative bg-slate-900 rounded-3xl p-8 text-center border border-white/10">
+                    <div class="text-5xl mb-4">🌌</div>
+                    <p class="text-sm text-gray-300 italic">গ্যালাক্সির কেন্দ্রে রয়েছে 'Sagittarius A*' নামক এক বিশাল ব্ল্যাক হোল।</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-12 text-center border-t border-white/5 text-gray-600">
+        <p>© ২০২৫ মহাকাশ গবেষণা বাংলা | গ্রহ ও নক্ষত্রের পরিচয়</p>
+    </footer>
+
+</body>
+</html>
